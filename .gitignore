@@ -180,6 +180,5 @@ cython_debug/
 .cursorignore
 .cursorindexingignore
 
-# Raw dataset archives and extracted images
-data/raw/
+# Raw dataset archives
 originalimages_part*.zip
