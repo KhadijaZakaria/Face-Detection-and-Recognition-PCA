@@ -1,0 +1,6 @@
+# Whole project (all members). Member-specific lists stay in their own files.
+-r requirements-detection.txt        # Member 2: detection + desktop app + tests
+pandas>=2.0                          # Member 1: preprocessing notebook
+matplotlib>=3.7                      # Member 1: figures
+notebook>=7                          # Member 1: run cv_project_dataset_preprocessing.ipynb
+# Members 3 and 4: add what you need below (numpy and scikit-learn are already installed above)

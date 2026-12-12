@@ -1,0 +1,7 @@
+# Member 2 - face detection (Viola-Jones) + desktop app
+numpy>=1.24
+opencv-python>=4.8        # image I/O, resizing, drawing only (no cv2.CascadeClassifier)
+PySide6>=6.5              # desktop app
+scikit-image>=0.21        # face-free negative images for training (bundled data)
+scikit-learn>=1.2         # two more face-free sample images for training
+pytest>=7                 # tests

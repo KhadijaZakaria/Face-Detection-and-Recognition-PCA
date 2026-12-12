@@ -2,6 +2,9 @@
 __pycache__/
 *.py[cod]
 *$py.class
+# Original FEI dataset
+data/raw/
+data/raw_backup/
 
 # C extensions
 *.so

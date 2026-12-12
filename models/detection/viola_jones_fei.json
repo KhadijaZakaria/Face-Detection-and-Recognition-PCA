@@ -1,0 +1,3732 @@
+{
+ "format": "vj-cascade/1",
+ "window": 24,
+ "meta": {
+  "trained": "2026-12-12T00:11:37",
+  "config": {
+   "stage_detection_rate": 0.995,
+   "stage_fp_rate": 0.5,
+   "target_fp_rate": 1e-06,
+   "max_stages": 20,
+   "max_weak_per_stage": 200,
+   "neg_per_stage": 4000,
+   "neg_val_per_stage": 2000,
+   "seed": 0
+  },
+  "feature_pool": 46644,
+  "pool_steps": {
+   "position": 1,
+   "size": 2
+  },
+  "positives": {
+   "source": "Member 1 data/processed train.npz (detected==True)",
+   "n_crops": 1470,
+   "n_windows": 5880,
+   "val_crops": 202,
+   "excluded_subjects": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108
+   ]
+  },
+  "negatives": {
+   "fei_subjects": [
+    1,
+    10,
+    100
+   ],
+   "n_fei": 32,
+   "generic": [
+    "coins",
+    "moon",
+    "page",
+    "text",
+    "checkerboard",
+    "rocket",
+    "coffee",
+    "chelsea",
+    "horse",
+    "hubble_deep_field",
+    "immunohistochemistry",
+    "grass",
+    "gravel",
+    "brick",
+    "colorwheel",
+    "logo",
+    "retina",
+    "cell",
+    "clock",
+    "shepp_logan_phantom",
+    "binary_blobs",
+    "china",
+    "flower"
+   ]
+  },
+  "preprocessing": "grayscale + per-window variance normalisation (no histogram equalisation)",
+  "framing": "square box matching Member 1's 100x100 face crops",
+  "training_minutes": 26.3
+ },
+ "stages": [
+  {
+   "threshold": 1.58400926292146,
+   "weak": [
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 4,
+      "y": 8,
+      "w": 15,
+      "h": 6
+     },
+     "threshold": -22.339645385742188,
+     "polarity": 1,
+     "alpha": 2.615325806465322
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 5,
+      "y": 0,
+      "w": 13,
+      "h": 9
+     },
+     "threshold": -14.900542259216309,
+     "polarity": 1,
+     "alpha": 1.58400926392146
+    }
+   ],
+   "stats": {
+    "n_weak": 2,
+    "val_dr": 0.995049504950495,
+    "val_fpr": 0.2095,
+    "n_pos": 5880,
+    "n_neg": 4000,
+    "seconds": 52.2,
+    "est_overall_fpr": 0.2095
+   }
+  },
+  {
+   "threshold": 1.8671591008465096,
+   "weak": [
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 3,
+      "y": 8,
+      "w": 17,
+      "h": 9
+     },
+     "threshold": -26.849746704101562,
+     "polarity": 1,
+     "alpha": 1.941787389684852
+    },
+    {
+     "feature": {
+      "type": "diag",
+      "x": 7,
+      "y": 6,
+      "w": 6,
+      "h": 14
+     },
+     "threshold": -11.189745903015137,
+     "polarity": 1,
+     "alpha": 1.8671591018465097
+    }
+   ],
+   "stats": {
+    "n_weak": 2,
+    "val_dr": 1.0,
+    "val_fpr": 0.306,
+    "n_pos": 5794,
+    "n_neg": 4000,
+    "seconds": 44.4,
+    "est_overall_fpr": 0.064107
+   }
+  },
+  {
+   "threshold": 2.0157717321938247,
+   "weak": [
+    {
+     "feature": {
+      "type": "diag",
+      "x": 11,
+      "y": 7,
+      "w": 6,
+      "h": 10
+     },
+     "threshold": 7.531699895858765,
+     "polarity": -1,
+     "alpha": 1.6916894671542342
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 6,
+      "y": 0,
+      "w": 11,
+      "h": 9
+     },
+     "threshold": -28.832125663757324,
+     "polarity": 1,
+     "alpha": 1.3943931461515853
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 5,
+      "y": 7,
+      "w": 9,
+      "h": 15
+     },
+     "threshold": -21.43487548828125,
+     "polarity": 1,
+     "alpha": 1.096044896527338
+    },
+    {
+     "feature": {
+      "type": "diag",
+      "x": 4,
+      "y": 1,
+      "w": 6,
+      "h": 10
+     },
+     "threshold": -8.68442153930664,
+     "polarity": 1,
+     "alpha": 1.0778417944589376
+    },
+    {
+     "feature": {
+      "type": "line_h",
+      "x": 2,
+      "y": 13,
+      "w": 21,
+      "h": 9
+     },
+     "threshold": 48.82742118835449,
+     "polarity": -1,
+     "alpha": 0.9197268366664866
+    }
+   ],
+   "stats": {
+    "n_weak": 5,
+    "val_dr": 0.9950248756218906,
+    "val_fpr": 0.3205,
+    "n_pos": 5719,
+    "n_neg": 4000,
+    "seconds": 56.3,
+    "est_overall_fpr": 0.0205462935
+   }
+  },
+  {
+   "threshold": 2.094516196386602,
+   "weak": [
+    {
+     "feature": {
+      "type": "line_h",
+      "x": 11,
+      "y": 7,
+      "w": 9,
+      "h": 5
+     },
+     "threshold": 9.213842868804932,
+     "polarity": -1,
+     "alpha": 1.3702270598302904
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 3,
+      "y": 4,
+      "w": 21,
+      "h": 9
+     },
+     "threshold": 46.701290130615234,
+     "polarity": -1,
+     "alpha": 1.1519170680075217
+    },
+    {
+     "feature": {
+      "type": "line_h",
+      "x": 5,
+      "y": 0,
+      "w": 15,
+      "h": 11
+     },
+     "threshold": -42.82609558105469,
+     "polarity": 1,
+     "alpha": 1.1780290885030593
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 4,
+      "y": 12,
+      "w": 17,
+      "h": 10
+     },
+     "threshold": 20.17066192626953,
+     "polarity": -1,
+     "alpha": 0.9425991293790805
+    },
+    {
+     "feature": {
+      "type": "line_h",
+      "x": 1,
+      "y": 13,
+      "w": 21,
+      "h": 9
+     },
+     "threshold": 65.97815322875977,
+     "polarity": -1,
+     "alpha": 1.0452382350746243
+    }
+   ],
+   "stats": {
+    "n_weak": 5,
+    "val_dr": 0.995,
+    "val_fpr": 0.411,
+    "n_pos": 5628,
+    "n_neg": 4000,
+    "seconds": 52.8,
+    "est_overall_fpr": 0.0084445266285
+   }
+  },
+  {
+   "threshold": 3.0993671879796363,
+   "weak": [
+    {
+     "feature": {
+      "type": "line_h",
+      "x": 4,
+      "y": 8,
+      "w": 9,
+      "h": 3
+     },
+     "threshold": 5.94866943359375,
+     "polarity": -1,
+     "alpha": 1.2619342220864425
+    },
+    {
+     "feature": {
+      "type": "diag",
+      "x": 15,
+      "y": 1,
+      "w": 6,
+      "h": 10
+     },
+     "threshold": 13.045137405395508,
+     "polarity": -1,
+     "alpha": 1.094667489236468
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 0,
+      "y": 6,
+      "w": 23,
+      "h": 10
+     },
+     "threshold": -43.67553520202637,
+     "polarity": 1,
+     "alpha": 1.0469704143621796
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 3,
+      "y": 1,
+      "w": 6,
+      "h": 5
+     },
+     "threshold": -8.952393531799316,
+     "polarity": 1,
+     "alpha": 0.8814401544377668
+    },
+    {
+     "feature": {
+      "type": "line_h",
+      "x": 2,
+      "y": 9,
+      "w": 21,
+      "h": 15
+     },
+     "threshold": 76.79708480834961,
+     "polarity": -1,
+     "alpha": 0.9323965720786896
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 9,
+      "y": 11,
+      "w": 5,
+      "h": 6
+     },
+     "threshold": 1.8705558776855469,
+     "polarity": -1,
+     "alpha": 0.9050363948145042
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 0,
+      "w": 6,
+      "h": 5
+     },
+     "threshold": 14.140646934509277,
+     "polarity": -1,
+     "alpha": 0.8919041429243949
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 5,
+      "y": 20,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": 1.33514404296875e-05,
+     "polarity": -1,
+     "alpha": 0.9285222579736254
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 23,
+      "y": 0,
+      "w": 1,
+      "h": 6
+     },
+     "threshold": 0.010435104370117188,
+     "polarity": -1,
+     "alpha": 0.8253511639558365
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 18,
+      "y": 14,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": 0.006237030029296875,
+     "polarity": -1,
+     "alpha": 0.7440782947449632
+    }
+   ],
+   "stats": {
+    "n_weak": 10,
+    "val_dr": 0.9974874371859297,
+    "val_fpr": 0.479,
+    "n_pos": 5537,
+    "n_neg": 4000,
+    "seconds": 67.2,
+    "est_overall_fpr": 0.0040449282550515
+   }
+  },
+  {
+   "threshold": 3.3114156433180426,
+   "weak": [
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 11,
+      "y": 8,
+      "w": 6,
+      "h": 3
+     },
+     "threshold": 4.634405612945557,
+     "polarity": -1,
+     "alpha": 1.0700334458576417
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 6,
+      "y": 4,
+      "w": 13,
+      "h": 3
+     },
+     "threshold": -4.749444961547852,
+     "polarity": 1,
+     "alpha": 0.9677352106723157
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 7,
+      "y": 9,
+      "w": 1,
+      "h": 6
+     },
+     "threshold": -1.9967670440673828,
+     "polarity": 1,
+     "alpha": 0.8806256608443778
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 12,
+      "y": 0,
+      "w": 10,
+      "h": 5
+     },
+     "threshold": 20.119340896606445,
+     "polarity": -1,
+     "alpha": 0.8743607415187998
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 9,
+      "y": 10,
+      "w": 7,
+      "h": 2
+     },
+     "threshold": -1.2729511260986328,
+     "polarity": 1,
+     "alpha": 0.8310938163444932
+    },
+    {
+     "feature": {
+      "type": "line_h",
+      "x": 1,
+      "y": 11,
+      "w": 21,
+      "h": 13
+     },
+     "threshold": 83.47835922241211,
+     "polarity": -1,
+     "alpha": 0.8568250639858349
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 2,
+      "y": 2,
+      "w": 10,
+      "h": 3
+     },
+     "threshold": -12.805245876312256,
+     "polarity": 1,
+     "alpha": 0.7682297745286085
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 18,
+      "y": 20,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": 1.1444091796875e-05,
+     "polarity": -1,
+     "alpha": 0.7628246994724236
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 4,
+      "y": 1,
+      "w": 17,
+      "h": 2
+     },
+     "threshold": -0.006890773773193359,
+     "polarity": 1,
+     "alpha": 0.7015242719311107
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 14,
+      "y": 0,
+      "w": 10,
+      "h": 23
+     },
+     "threshold": -104.67282104492188,
+     "polarity": 1,
+     "alpha": 0.8658854905204548
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 10,
+      "y": 11,
+      "w": 7,
+      "h": 10
+     },
+     "threshold": 5.708852291107178,
+     "polarity": -1,
+     "alpha": 0.8606720645152911
+    }
+   ],
+   "stats": {
+    "n_weak": 11,
+    "val_dr": 0.9974811083123426,
+    "val_fpr": 0.493,
+    "n_pos": 5524,
+    "n_neg": 4000,
+    "seconds": 69.4,
+    "est_overall_fpr": 0.0019941496297403894
+   }
+  },
+  {
+   "threshold": 1.8384628485969259,
+   "weak": [
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 6,
+      "y": 0,
+      "w": 13,
+      "h": 9
+     },
+     "threshold": -36.592979431152344,
+     "polarity": 1,
+     "alpha": 0.9583074010245773
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 10,
+      "y": 7,
+      "w": 2,
+      "h": 3
+     },
+     "threshold": -0.9372940063476562,
+     "polarity": 1,
+     "alpha": 0.837087187675431
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 16,
+      "y": 8,
+      "w": 3,
+      "h": 6
+     },
+     "threshold": -5.722503662109375,
+     "polarity": 1,
+     "alpha": 0.8801554485723487
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 14,
+      "y": 9,
+      "w": 10,
+      "h": 15
+     },
+     "threshold": -59.26759338378906,
+     "polarity": 1,
+     "alpha": 0.8941924375482896
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 6,
+      "y": 8,
+      "w": 3,
+      "h": 6
+     },
+     "threshold": -4.819463729858398,
+     "polarity": 1,
+     "alpha": 0.861223736438641
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 9,
+      "y": 14,
+      "w": 5,
+      "h": 3
+     },
+     "threshold": 2.010221481323242,
+     "polarity": -1,
+     "alpha": 0.8764145557117189
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 19,
+      "y": 18,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": 0.006359100341796875,
+     "polarity": -1,
+     "alpha": 0.8478900884972898
+    }
+   ],
+   "stats": {
+    "n_weak": 7,
+    "val_dr": 0.9974747474747475,
+    "val_fpr": 0.476,
+    "n_pos": 5487,
+    "n_neg": 4000,
+    "seconds": 59.9,
+    "est_overall_fpr": 0.0009492152237564253
+   }
+  },
+  {
+   "threshold": 3.764080965756205,
+   "weak": [
+    {
+     "feature": {
+      "type": "line_h",
+      "x": 7,
+      "y": 1,
+      "w": 9,
+      "h": 11
+     },
+     "threshold": -20.146578788757324,
+     "polarity": 1,
+     "alpha": 0.8986472115286889
+    },
+    {
+     "feature": {
+      "type": "diag",
+      "x": 9,
+      "y": 3,
+      "w": 14,
+      "h": 6
+     },
+     "threshold": 7.128164291381836,
+     "polarity": -1,
+     "alpha": 0.8183452452936638
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 8,
+      "y": 16,
+      "w": 7,
+      "h": 3
+     },
+     "threshold": -2.3057289123535156,
+     "polarity": 1,
+     "alpha": 0.8448085615323694
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 4,
+      "y": 13,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": 4.291534423828125e-06,
+     "polarity": -1,
+     "alpha": 0.7493901270526983
+    },
+    {
+     "feature": {
+      "type": "line_h",
+      "x": 1,
+      "y": 14,
+      "w": 21,
+      "h": 7
+     },
+     "threshold": 49.51432418823242,
+     "polarity": -1,
+     "alpha": 0.6968112620249282
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 6
+     },
+     "threshold": 7.152557373046875e-07,
+     "polarity": -1,
+     "alpha": 0.716024681830616
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 18,
+      "y": 0,
+      "w": 6,
+      "h": 3
+     },
+     "threshold": -11.446057319641113,
+     "polarity": 1,
+     "alpha": 0.8566448581530937
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 4,
+      "y": 7,
+      "w": 15,
+      "h": 15
+     },
+     "threshold": -50.66352462768555,
+     "polarity": 1,
+     "alpha": 0.8303654797764692
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 14,
+      "y": 1,
+      "w": 10,
+      "h": 5
+     },
+     "threshold": 22.099854469299316,
+     "polarity": -1,
+     "alpha": 0.7194532301597696
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 12,
+      "y": 10,
+      "w": 1,
+      "h": 6
+     },
+     "threshold": 0.21392560005187988,
+     "polarity": -1,
+     "alpha": 0.7173869348371422
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 14,
+      "y": 0,
+      "w": 10,
+      "h": 21
+     },
+     "threshold": -113.77265930175781,
+     "polarity": 1,
+     "alpha": 0.7127949692810076
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 7,
+      "y": 8,
+      "w": 11,
+      "h": 14
+     },
+     "threshold": 32.89251708984375,
+     "polarity": 1,
+     "alpha": 0.7821473975477726
+    }
+   ],
+   "stats": {
+    "n_weak": 12,
+    "val_dr": 0.9974683544303797,
+    "val_fpr": 0.416,
+    "n_pos": 5389,
+    "n_neg": 4000,
+    "seconds": 71.6,
+    "est_overall_fpr": 0.0003948735330826729
+   }
+  },
+  {
+   "threshold": 4.550369584928156,
+   "weak": [
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 8,
+      "y": 0,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": -0.006285190582275391,
+     "polarity": 1,
+     "alpha": 0.9029837396100803
+    },
+    {
+     "feature": {
+      "type": "diag",
+      "x": 12,
+      "y": 1,
+      "w": 2,
+      "h": 10
+     },
+     "threshold": -1.2209949493408203,
+     "polarity": 1,
+     "alpha": 0.7685847370758969
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 2,
+      "y": 0,
+      "w": 6,
+      "h": 7
+     },
+     "threshold": -10.006343841552734,
+     "polarity": 1,
+     "alpha": 0.7482471818291453
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 7,
+      "y": 3,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": -0.006267547607421875,
+     "polarity": 1,
+     "alpha": 0.7580117710004801
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 2,
+      "y": 19,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": 6.67572021484375e-06,
+     "polarity": -1,
+     "alpha": 0.7238227864745089
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 9,
+      "w": 10,
+      "h": 15
+     },
+     "threshold": 48.11370849609375,
+     "polarity": -1,
+     "alpha": 0.7341566525654586
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 10,
+      "y": 8,
+      "w": 11,
+      "h": 9
+     },
+     "threshold": -19.216224670410156,
+     "polarity": 1,
+     "alpha": 0.7912863156269329
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 10,
+      "y": 17,
+      "w": 14,
+      "h": 7
+     },
+     "threshold": -52.58611297607422,
+     "polarity": 1,
+     "alpha": 0.7685837731895626
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 6,
+      "y": 21,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": 1.1444091796875e-05,
+     "polarity": -1,
+     "alpha": 0.7458900334056081
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 18,
+      "y": 19,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": 1.1444091796875e-05,
+     "polarity": -1,
+     "alpha": 0.7156750626754409
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 14,
+      "y": 3,
+      "w": 5,
+      "h": 2
+     },
+     "threshold": -9.5367431640625e-06,
+     "polarity": 1,
+     "alpha": 0.6875284658859379
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 0,
+      "w": 6,
+      "h": 3
+     },
+     "threshold": 10.541807174682617,
+     "polarity": -1,
+     "alpha": 0.7220150137512367
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 5,
+      "y": 15,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": 1.33514404296875e-05,
+     "polarity": -1,
+     "alpha": 0.7260099129652982
+    },
+    {
+     "feature": {
+      "type": "line_h",
+      "x": 4,
+      "y": 5,
+      "w": 9,
+      "h": 7
+     },
+     "threshold": 9.821834564208984,
+     "polarity": -1,
+     "alpha": 0.6409411398378954
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 2,
+      "y": 1,
+      "w": 22,
+      "h": 23
+     },
+     "threshold": 126.59564971923828,
+     "polarity": -1,
+     "alpha": 0.6201261814339193
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 23,
+      "y": 0,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": -0.045739173889160156,
+     "polarity": -1,
+     "alpha": 0.7272714561484348
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 7,
+      "y": 0,
+      "w": 2,
+      "h": 1
+     },
+     "threshold": -0.00635075569152832,
+     "polarity": 1,
+     "alpha": 0.6540972582100343
+    }
+   ],
+   "stats": {
+    "n_weak": 17,
+    "val_dr": 0.9974619289340102,
+    "val_fpr": 0.4465,
+    "n_pos": 5330,
+    "n_neg": 4000,
+    "seconds": 86.3,
+    "est_overall_fpr": 0.00017631103252141345
+   }
+  },
+  {
+   "threshold": 4.274837848802328,
+   "weak": [
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 5,
+      "y": 4,
+      "w": 13,
+      "h": 3
+     },
+     "threshold": -5.221757888793945,
+     "polarity": 1,
+     "alpha": 0.8079757797327545
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 14,
+      "y": 0,
+      "w": 3,
+      "h": 2
+     },
+     "threshold": -2.86102294921875e-06,
+     "polarity": 1,
+     "alpha": 0.759124572472812
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 18,
+      "y": 21,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": 1.33514404296875e-05,
+     "polarity": -1,
+     "alpha": 0.645583660249287
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 18,
+      "y": 0,
+      "w": 6,
+      "h": 5
+     },
+     "threshold": -18.1548433303833,
+     "polarity": 1,
+     "alpha": 0.7583349599484016
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": -0.046558499336242676,
+     "polarity": -1,
+     "alpha": 0.8115410609171241
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 9,
+      "w": 10,
+      "h": 15
+     },
+     "threshold": 60.528751373291016,
+     "polarity": -1,
+     "alpha": 0.7050620614282136
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 11,
+      "y": 9,
+      "w": 6,
+      "h": 1
+     },
+     "threshold": 1.187509536743164,
+     "polarity": -1,
+     "alpha": 0.7481698174979929
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 10,
+      "y": 14,
+      "w": 5,
+      "h": 3
+     },
+     "threshold": 2.4107418060302734,
+     "polarity": -1,
+     "alpha": 0.6519577898659011
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 6,
+      "y": 6,
+      "w": 1,
+      "h": 10
+     },
+     "threshold": -3.406602621078491,
+     "polarity": 1,
+     "alpha": 0.696618718244267
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 10,
+      "y": 13,
+      "w": 14,
+      "h": 11
+     },
+     "threshold": -80.6841049194336,
+     "polarity": 1,
+     "alpha": 0.6493816713500185
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 9,
+      "y": 6,
+      "w": 9,
+      "h": 15
+     },
+     "threshold": -27.04328155517578,
+     "polarity": 1,
+     "alpha": 0.7156839816992568
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 18,
+      "y": 2,
+      "w": 6,
+      "h": 15
+     },
+     "threshold": 26.250163078308105,
+     "polarity": -1,
+     "alpha": 0.6905392836822575
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 0,
+      "y": 13,
+      "w": 7,
+      "h": 9
+     },
+     "threshold": 8.301006317138672,
+     "polarity": 1,
+     "alpha": 0.6911239568228277
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 1,
+      "y": 0,
+      "w": 10,
+      "h": 5
+     },
+     "threshold": -26.855695724487305,
+     "polarity": 1,
+     "alpha": 0.6627684551656209
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": 0.08921103924512863,
+     "polarity": 1,
+     "alpha": 0.7151518610601517
+    }
+   ],
+   "stats": {
+    "n_weak": 15,
+    "val_dr": 0.9974554707379135,
+    "val_fpr": 0.498,
+    "n_pos": 5316,
+    "n_neg": 4000,
+    "seconds": 83.3,
+    "est_overall_fpr": 8.78028941956639e-05
+   }
+  },
+  {
+   "threshold": 4.749012921188857,
+   "weak": [
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 8,
+      "y": 0,
+      "w": 1,
+      "h": 9
+     },
+     "threshold": -3.181264877319336,
+     "polarity": 1,
+     "alpha": 0.7159680533823127
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 9,
+      "y": 15,
+      "w": 7,
+      "h": 2
+     },
+     "threshold": -0.7890520095825195,
+     "polarity": 1,
+     "alpha": 0.6967247903391968
+    },
+    {
+     "feature": {
+      "type": "diag",
+      "x": 11,
+      "y": 0,
+      "w": 10,
+      "h": 18
+     },
+     "threshold": 22.381759643554688,
+     "polarity": -1,
+     "alpha": 0.6815379772767345
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 19,
+      "y": 13,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": 0.006153106689453125,
+     "polarity": -1,
+     "alpha": 0.6197832622398637
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 18,
+      "y": 0,
+      "w": 6,
+      "h": 23
+     },
+     "threshold": -52.608869552612305,
+     "polarity": 1,
+     "alpha": 0.6990311124212902
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 7,
+      "y": 11,
+      "w": 7,
+      "h": 10
+     },
+     "threshold": 7.0762939453125,
+     "polarity": -1,
+     "alpha": 0.779826498874734
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 0,
+      "w": 10,
+      "h": 23
+     },
+     "threshold": 105.508544921875,
+     "polarity": -1,
+     "alpha": 0.7127027635402857
+    },
+    {
+     "feature": {
+      "type": "line_h",
+      "x": 14,
+      "y": 7,
+      "w": 3,
+      "h": 1
+     },
+     "threshold": 0.006455421447753906,
+     "polarity": -1,
+     "alpha": 0.7559367717927241
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 5,
+      "y": 19,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": 1.33514404296875e-05,
+     "polarity": -1,
+     "alpha": 0.6288489310544303
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 0,
+      "w": 6,
+      "h": 3
+     },
+     "threshold": 12.428240776062012,
+     "polarity": -1,
+     "alpha": 0.598572393203357
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 1,
+      "y": 22,
+      "w": 7,
+      "h": 2
+     },
+     "threshold": -0.4921168088912964,
+     "polarity": -1,
+     "alpha": 0.7457892443516486
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 1,
+      "y": 2,
+      "w": 6,
+      "h": 7
+     },
+     "threshold": -8.884512901306152,
+     "polarity": 1,
+     "alpha": 0.6832899311612883
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 6,
+      "y": 11,
+      "w": 2,
+      "h": 1
+     },
+     "threshold": 0.0063953399658203125,
+     "polarity": -1,
+     "alpha": 0.6324283215436307
+    },
+    {
+     "feature": {
+      "type": "line_h",
+      "x": 12,
+      "y": 7,
+      "w": 3,
+      "h": 3
+     },
+     "threshold": 0.445343017578125,
+     "polarity": -1,
+     "alpha": 0.5714735285614975
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 21,
+      "y": 3,
+      "w": 3,
+      "h": 9
+     },
+     "threshold": -1.270019769668579,
+     "polarity": -1,
+     "alpha": 0.6099869897579853
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 1,
+      "y": 1,
+      "w": 22,
+      "h": 23
+     },
+     "threshold": -126.4407844543457,
+     "polarity": 1,
+     "alpha": 0.7034203457649753
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 21,
+      "y": 3,
+      "w": 3,
+      "h": 3
+     },
+     "threshold": -0.24600672721862793,
+     "polarity": -1,
+     "alpha": 0.6613576501452197
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 15,
+      "w": 14,
+      "h": 9
+     },
+     "threshold": 67.5479736328125,
+     "polarity": -1,
+     "alpha": 0.7033027307434648
+    }
+   ],
+   "stats": {
+    "n_weak": 18,
+    "val_dr": 0.9974489795918368,
+    "val_fpr": 0.396,
+    "n_pos": 5279,
+    "n_neg": 4000,
+    "seconds": 92.5,
+    "est_overall_fpr": 3.47699461014829e-05
+   }
+  },
+  {
+   "threshold": 3.4226118195092985,
+   "weak": [
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 7,
+      "y": 4,
+      "w": 11,
+      "h": 3
+     },
+     "threshold": -4.650696277618408,
+     "polarity": 1,
+     "alpha": 0.7655892434813055
+    },
+    {
+     "feature": {
+      "type": "diag",
+      "x": 11,
+      "y": 10,
+      "w": 6,
+      "h": 6
+     },
+     "threshold": 3.25655460357666,
+     "polarity": -1,
+     "alpha": 0.702600771194745
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 8,
+      "y": 17,
+      "w": 7,
+      "h": 3
+     },
+     "threshold": 3.6479530334472656,
+     "polarity": -1,
+     "alpha": 0.6618738670383997
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 6,
+      "y": 10,
+      "w": 9,
+      "h": 2
+     },
+     "threshold": -2.214433431625366,
+     "polarity": 1,
+     "alpha": 0.747444938384965
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 2,
+      "y": 0,
+      "w": 10,
+      "h": 5
+     },
+     "threshold": -29.028429985046387,
+     "polarity": 1,
+     "alpha": 0.6451671458275384
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 8,
+      "y": 12,
+      "w": 5,
+      "h": 10
+     },
+     "threshold": 19.710529327392578,
+     "polarity": 1,
+     "alpha": 0.6890778963363077
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 0,
+      "w": 6,
+      "h": 23
+     },
+     "threshold": 45.11330795288086,
+     "polarity": -1,
+     "alpha": 0.7408120600590647
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 3,
+      "y": 14,
+      "w": 7,
+      "h": 6
+     },
+     "threshold": -0.8295750617980957,
+     "polarity": -1,
+     "alpha": 0.7040067412048164
+    },
+    {
+     "feature": {
+      "type": "line_h",
+      "x": 10,
+      "y": 8,
+      "w": 3,
+      "h": 3
+     },
+     "threshold": -2.1432342529296875,
+     "polarity": 1,
+     "alpha": 0.6405443458784484
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 23,
+      "y": 21,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": -0.07125282287597656,
+     "polarity": -1,
+     "alpha": 0.6322670675072336
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 14,
+      "y": 0,
+      "w": 10,
+      "h": 19
+     },
+     "threshold": -103.66767883300781,
+     "polarity": 1,
+     "alpha": 0.7033317976366373
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 23,
+      "y": 20,
+      "w": 1,
+      "h": 3
+     },
+     "threshold": -0.1421489715576172,
+     "polarity": -1,
+     "alpha": 0.6946593442661958
+    }
+   ],
+   "stats": {
+    "n_weak": 12,
+    "val_dr": 0.9974424552429667,
+    "val_fpr": 0.4915,
+    "n_pos": 5254,
+    "n_neg": 4000,
+    "seconds": 84.9,
+    "est_overall_fpr": 1.7089428508878847e-05
+   }
+  },
+  {
+   "threshold": 13.331790947495861,
+   "weak": [
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 14,
+      "y": 0,
+      "w": 3,
+      "h": 9
+     },
+     "threshold": -10.34961986541748,
+     "polarity": 1,
+     "alpha": 0.7521257991698117
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 10,
+      "y": 8,
+      "w": 2,
+      "h": 3
+     },
+     "threshold": -1.1533498764038086,
+     "polarity": 1,
+     "alpha": 0.6425472760649804
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 9,
+      "y": 16,
+      "w": 7,
+      "h": 3
+     },
+     "threshold": -2.832845687866211,
+     "polarity": 1,
+     "alpha": 0.6194490253606726
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 23,
+      "y": 1,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": -0.030517578125,
+     "polarity": -1,
+     "alpha": 0.6589274356596195
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 1,
+      "w": 22,
+      "h": 23
+     },
+     "threshold": 139.71017456054688,
+     "polarity": -1,
+     "alpha": 0.6600358375595285
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 1,
+      "y": 7,
+      "w": 23,
+      "h": 15
+     },
+     "threshold": -68.29400253295898,
+     "polarity": 1,
+     "alpha": 0.6789355591804409
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 8,
+      "y": 15,
+      "w": 7,
+      "h": 3
+     },
+     "threshold": -2.858513832092285,
+     "polarity": 1,
+     "alpha": 0.6642058021153622
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 19,
+      "y": 22,
+      "w": 5,
+      "h": 2
+     },
+     "threshold": -0.2948141098022461,
+     "polarity": -1,
+     "alpha": 0.6777835538916671
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 9,
+      "y": 17,
+      "w": 5,
+      "h": 3
+     },
+     "threshold": -2.095963954925537,
+     "polarity": 1,
+     "alpha": 0.6674029600354114
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 23,
+      "y": 19,
+      "w": 1,
+      "h": 3
+     },
+     "threshold": -0.10141372680664062,
+     "polarity": -1,
+     "alpha": 0.6388625017956545
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 17,
+      "y": 2,
+      "w": 6,
+      "h": 13
+     },
+     "threshold": 17.813891410827637,
+     "polarity": -1,
+     "alpha": 0.6264475066056189
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 23,
+      "y": 19,
+      "w": 1,
+      "h": 3
+     },
+     "threshold": 0.08573508262634277,
+     "polarity": 1,
+     "alpha": 0.6604840316363361
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 18,
+      "y": 0,
+      "w": 6,
+      "h": 7
+     },
+     "threshold": -27.538501739501953,
+     "polarity": 1,
+     "alpha": 0.6383141602742389
+    },
+    {
+     "feature": {
+      "type": "diag",
+      "x": 1,
+      "y": 3,
+      "w": 14,
+      "h": 6
+     },
+     "threshold": -4.523891448974609,
+     "polarity": 1,
+     "alpha": 0.6806920281058315
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 0,
+      "w": 6,
+      "h": 19
+     },
+     "threshold": 43.46640396118164,
+     "polarity": -1,
+     "alpha": 0.5909748111104156
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 10,
+      "y": 10,
+      "w": 5,
+      "h": 10
+     },
+     "threshold": 7.243186950683594,
+     "polarity": -1,
+     "alpha": 0.7197556690166727
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 0,
+      "w": 6,
+      "h": 21
+     },
+     "threshold": -17.31328010559082,
+     "polarity": 1,
+     "alpha": 0.5667632866144755
+    },
+    {
+     "feature": {
+      "type": "line_h",
+      "x": 13,
+      "y": 5,
+      "w": 3,
+      "h": 5
+     },
+     "threshold": 0.006366252899169922,
+     "polarity": -1,
+     "alpha": 0.6057878751919686
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 0,
+      "w": 10,
+      "h": 1
+     },
+     "threshold": 5.842710494995117,
+     "polarity": -1,
+     "alpha": 0.6058370682788861
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 17,
+      "y": 13,
+      "w": 7,
+      "h": 9
+     },
+     "threshold": 6.849104881286621,
+     "polarity": 1,
+     "alpha": 0.6365876421163865
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 0,
+      "w": 2,
+      "h": 21
+     },
+     "threshold": 8.521039962768555,
+     "polarity": -1,
+     "alpha": 0.6145750141629662
+    },
+    {
+     "feature": {
+      "type": "diag",
+      "x": 1,
+      "y": 13,
+      "w": 22,
+      "h": 6
+     },
+     "threshold": 9.701030731201172,
+     "polarity": 1,
+     "alpha": 0.6860187629824417
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 10,
+      "y": 9,
+      "w": 14,
+      "h": 15
+     },
+     "threshold": -114.5025405883789,
+     "polarity": 1,
+     "alpha": 0.6281871954318647
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 11,
+      "y": 12,
+      "w": 5,
+      "h": 10
+     },
+     "threshold": 20.22287368774414,
+     "polarity": 1,
+     "alpha": 0.6576879103681088
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 0,
+      "w": 10,
+      "h": 19
+     },
+     "threshold": 110.79530715942383,
+     "polarity": -1,
+     "alpha": 0.6010859704381668
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 2,
+      "y": 0,
+      "w": 9,
+      "h": 2
+     },
+     "threshold": 0.8858482837677002,
+     "polarity": 1,
+     "alpha": 0.661059560022432
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 11,
+      "y": 8,
+      "w": 2,
+      "h": 3
+     },
+     "threshold": -1.4136202335357666,
+     "polarity": 1,
+     "alpha": 0.5676808874163958
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 17,
+      "y": 6,
+      "w": 1,
+      "h": 10
+     },
+     "threshold": -3.3226280212402344,
+     "polarity": 1,
+     "alpha": 0.6328450409409867
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 4,
+      "y": 14,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": 6.67572021484375e-06,
+     "polarity": -1,
+     "alpha": 0.5437085309662681
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 11,
+      "y": 8,
+      "w": 2,
+      "h": 3
+     },
+     "threshold": 1.1385421752929688,
+     "polarity": -1,
+     "alpha": 0.6139588873646746
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 22,
+      "y": 21,
+      "w": 2,
+      "h": 3
+     },
+     "threshold": -4.76837158203125e-06,
+     "polarity": 1,
+     "alpha": 0.5363405765027591
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 10,
+      "y": 18,
+      "w": 3,
+      "h": 3
+     },
+     "threshold": -1.000920295715332,
+     "polarity": 1,
+     "alpha": 0.520161983612603
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 1,
+      "y": 21,
+      "w": 3,
+      "h": 3
+     },
+     "threshold": -0.276867151260376,
+     "polarity": -1,
+     "alpha": 0.6312402789569432
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 19,
+      "y": 20,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": 1.1444091796875e-05,
+     "polarity": -1,
+     "alpha": 0.5270496607830323
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 6,
+      "y": 21,
+      "w": 18,
+      "h": 3
+     },
+     "threshold": -34.60407066345215,
+     "polarity": 1,
+     "alpha": 0.6036292986280255
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 0,
+      "y": 1,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": -0.05735743045806885,
+     "polarity": -1,
+     "alpha": 0.5759688469442305
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 2,
+      "y": 3,
+      "w": 6,
+      "h": 5
+     },
+     "threshold": -10.310733318328857,
+     "polarity": 1,
+     "alpha": 0.579347971469427
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 5,
+      "y": 7,
+      "w": 10,
+      "h": 3
+     },
+     "threshold": -2.562397003173828,
+     "polarity": 1,
+     "alpha": 0.5549017530643939
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 0,
+      "w": 14,
+      "h": 23
+     },
+     "threshold": 162.12512969970703,
+     "polarity": -1,
+     "alpha": 0.5503534494386255
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 0,
+      "y": 2,
+      "w": 13,
+      "h": 2
+     },
+     "threshold": 1.5926554203033447,
+     "polarity": 1,
+     "alpha": 0.6816220106264158
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 14,
+      "y": 15,
+      "w": 10,
+      "h": 9
+     },
+     "threshold": -39.49027061462402,
+     "polarity": 1,
+     "alpha": 0.5452890187687512
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 14,
+      "y": 11,
+      "w": 3,
+      "h": 3
+     },
+     "threshold": -0.30741429328918457,
+     "polarity": 1,
+     "alpha": 0.5329517573542802
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 14,
+      "y": 16,
+      "w": 10,
+      "h": 5
+     },
+     "threshold": 5.675737380981445,
+     "polarity": -1,
+     "alpha": 0.5780304727934861
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 23,
+      "y": 19,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": -0.031187057495117188,
+     "polarity": -1,
+     "alpha": 0.5481928877787976
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 13,
+      "y": 5,
+      "w": 7,
+      "h": 3
+     },
+     "threshold": -2.558988571166992,
+     "polarity": 1,
+     "alpha": 0.5445691103272027
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 5,
+      "y": 13,
+      "w": 6,
+      "h": 5
+     },
+     "threshold": 1.9696168899536133,
+     "polarity": -1,
+     "alpha": 0.5587905565347719
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 3,
+      "y": 12,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": 6.67572021484375e-06,
+     "polarity": -1,
+     "alpha": 0.5430473906766877
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 4,
+      "y": 3,
+      "w": 19,
+      "h": 2
+     },
+     "threshold": -0.2985978126525879,
+     "polarity": 1,
+     "alpha": 0.47831960506345833
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 0,
+      "w": 6,
+      "h": 11
+     },
+     "threshold": 39.72494316101074,
+     "polarity": -1,
+     "alpha": 0.5005147419374927
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 22,
+      "y": 1,
+      "w": 1,
+      "h": 9
+     },
+     "threshold": -0.44302845001220703,
+     "polarity": -1,
+     "alpha": 0.5987050795237315
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 23,
+      "y": 3,
+      "w": 1,
+      "h": 10
+     },
+     "threshold": 0.1753711700439453,
+     "polarity": -1,
+     "alpha": 0.5172506830506564
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 13,
+      "y": 0,
+      "w": 10,
+      "h": 5
+     },
+     "threshold": 18.062000274658203,
+     "polarity": -1,
+     "alpha": 0.5060379846856067
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 7,
+      "y": 6,
+      "w": 9,
+      "h": 14
+     },
+     "threshold": 10.530029296875,
+     "polarity": 1,
+     "alpha": 0.5630805063939317
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 14,
+      "y": 0,
+      "w": 10,
+      "h": 17
+     },
+     "threshold": -101.64732360839844,
+     "polarity": 1,
+     "alpha": 0.5296623885556586
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 0,
+      "y": 9,
+      "w": 3,
+      "h": 2
+     },
+     "threshold": 0.2402191162109375,
+     "polarity": 1,
+     "alpha": 0.5790371966021196
+    }
+   ],
+   "stats": {
+    "n_weak": 55,
+    "val_dr": 0.9974358974358974,
+    "val_fpr": 0.4975,
+    "n_pos": 5172,
+    "n_neg": 4000,
+    "seconds": 221.8,
+    "est_overall_fpr": 8.501990683167226e-06
+   }
+  },
+  {
+   "threshold": 11.239920612090252,
+   "weak": [
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 16,
+      "y": 0,
+      "w": 3,
+      "h": 6
+     },
+     "threshold": -1.9523506164550781,
+     "polarity": 1,
+     "alpha": 0.6799839781702366
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 11,
+      "y": 5,
+      "w": 6,
+      "h": 7
+     },
+     "threshold": 10.767780303955078,
+     "polarity": -1,
+     "alpha": 0.6085708181239055
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 9,
+      "y": 16,
+      "w": 5,
+      "h": 3
+     },
+     "threshold": -2.5712127685546875,
+     "polarity": 1,
+     "alpha": 0.6350568597221227
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 11,
+      "y": 12,
+      "w": 5,
+      "h": 10
+     },
+     "threshold": 3.5064926147460938,
+     "polarity": -1,
+     "alpha": 0.6010526124873554
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 0,
+      "w": 6,
+      "h": 5
+     },
+     "threshold": 22.141276359558105,
+     "polarity": -1,
+     "alpha": 0.6110229131598824
+    },
+    {
+     "feature": {
+      "type": "diag",
+      "x": 0,
+      "y": 3,
+      "w": 14,
+      "h": 6
+     },
+     "threshold": -8.483454704284668,
+     "polarity": 1,
+     "alpha": 0.6423754910001993
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 8,
+      "y": 15,
+      "w": 7,
+      "h": 3
+     },
+     "threshold": -2.0183162689208984,
+     "polarity": 1,
+     "alpha": 0.5472933539376635
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 3,
+      "y": 14,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": 5.7220458984375e-06,
+     "polarity": -1,
+     "alpha": 0.5944975433879361
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 11,
+      "y": 17,
+      "w": 3,
+      "h": 3
+     },
+     "threshold": -1.2802734375,
+     "polarity": 1,
+     "alpha": 0.5469972367374282
+    },
+    {
+     "feature": {
+      "type": "diag",
+      "x": 7,
+      "y": 9,
+      "w": 6,
+      "h": 6
+     },
+     "threshold": -2.75201416015625,
+     "polarity": 1,
+     "alpha": 0.666650626724215
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 15,
+      "w": 10,
+      "h": 9
+     },
+     "threshold": 43.97662544250488,
+     "polarity": -1,
+     "alpha": 0.5671432044991759
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 21,
+      "y": 18,
+      "w": 3,
+      "h": 3
+     },
+     "threshold": -0.30945539474487305,
+     "polarity": -1,
+     "alpha": 0.6246776356936989
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 1,
+      "w": 6,
+      "h": 19
+     },
+     "threshold": -20.828282356262207,
+     "polarity": 1,
+     "alpha": 0.5750285637514639
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 13,
+      "y": 12,
+      "w": 6,
+      "h": 5
+     },
+     "threshold": -0.8206005096435547,
+     "polarity": 1,
+     "alpha": 0.5792214569163074
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 1,
+      "w": 22,
+      "h": 23
+     },
+     "threshold": 160.95526123046875,
+     "polarity": -1,
+     "alpha": 0.5992137361429866
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 15,
+      "y": 15,
+      "w": 9,
+      "h": 9
+     },
+     "threshold": 10.423495769500732,
+     "polarity": 1,
+     "alpha": 0.6556951905088823
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 18,
+      "y": 0,
+      "w": 6,
+      "h": 19
+     },
+     "threshold": -47.35107231140137,
+     "polarity": 1,
+     "alpha": 0.6004515734672838
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 19,
+      "y": 15,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": 0.006130218505859375,
+     "polarity": -1,
+     "alpha": 0.6417303892834612
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 0,
+      "y": 4,
+      "w": 5,
+      "h": 9
+     },
+     "threshold": -0.9105048179626465,
+     "polarity": -1,
+     "alpha": 0.5291774139319984
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 16,
+      "y": 0,
+      "w": 6,
+      "h": 7
+     },
+     "threshold": 15.042399883270264,
+     "polarity": -1,
+     "alpha": 0.5671132638712713
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 12,
+      "y": 8,
+      "w": 5,
+      "h": 6
+     },
+     "threshold": -5.648375034332275,
+     "polarity": 1,
+     "alpha": 0.5493442268394862
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 6,
+      "y": 23,
+      "w": 18,
+      "h": 1
+     },
+     "threshold": -9.306897163391113,
+     "polarity": 1,
+     "alpha": 0.6683260072485753
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 19,
+      "y": 12,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": 1.1444091796875e-05,
+     "polarity": -1,
+     "alpha": 0.5174174037111279
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 0,
+      "w": 2,
+      "h": 1
+     },
+     "threshold": -0.05707442760467529,
+     "polarity": -1,
+     "alpha": 0.5107956149267323
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 11,
+      "y": 6,
+      "w": 2,
+      "h": 5
+     },
+     "threshold": -2.1677865982055664,
+     "polarity": 1,
+     "alpha": 0.6106046116875539
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 15,
+      "y": 22,
+      "w": 9,
+      "h": 2
+     },
+     "threshold": -0.44887638092041016,
+     "polarity": -1,
+     "alpha": 0.5421653667827188
+    },
+    {
+     "feature": {
+      "type": "line_h",
+      "x": 10,
+      "y": 8,
+      "w": 3,
+      "h": 3
+     },
+     "threshold": -2.8513641357421875,
+     "polarity": 1,
+     "alpha": 0.5467885440050473
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 1,
+      "y": 3,
+      "w": 3,
+      "h": 3
+     },
+     "threshold": -0.3141326904296875,
+     "polarity": -1,
+     "alpha": 0.5344735341122098
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 14,
+      "y": 0,
+      "w": 10,
+      "h": 1
+     },
+     "threshold": -8.49815034866333,
+     "polarity": 1,
+     "alpha": 0.5302695869674758
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 7,
+      "y": 7,
+      "w": 17,
+      "h": 15
+     },
+     "threshold": -51.566139221191406,
+     "polarity": 1,
+     "alpha": 0.5654239549834758
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 7,
+      "y": 4,
+      "w": 1,
+      "h": 3
+     },
+     "threshold": -0.7577037811279297,
+     "polarity": 1,
+     "alpha": 0.5089091969996421
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 1,
+      "y": 3,
+      "w": 3,
+      "h": 3
+     },
+     "threshold": 0.5802362561225891,
+     "polarity": 1,
+     "alpha": 0.5445142120590133
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 0,
+      "w": 6,
+      "h": 9
+     },
+     "threshold": 32.77619171142578,
+     "polarity": -1,
+     "alpha": 0.5721989865904951
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 8,
+      "y": 8,
+      "w": 7,
+      "h": 6
+     },
+     "threshold": -22.72840690612793,
+     "polarity": -1,
+     "alpha": 0.5725348868545067
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 6,
+      "y": 5,
+      "w": 5,
+      "h": 3
+     },
+     "threshold": -2.6644725799560547,
+     "polarity": 1,
+     "alpha": 0.5094861262052266
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 10,
+      "y": 9,
+      "w": 5,
+      "h": 2
+     },
+     "threshold": -0.5021381378173828,
+     "polarity": 1,
+     "alpha": 0.5242406668848224
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 6,
+      "y": 5,
+      "w": 3,
+      "h": 3
+     },
+     "threshold": 1.8614885807037354,
+     "polarity": -1,
+     "alpha": 0.5264162858167176
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 1,
+      "y": 0,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": -0.028591156005859375,
+     "polarity": -1,
+     "alpha": 0.5579867980058872
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 21,
+      "y": 19,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": 1.33514404296875e-05,
+     "polarity": -1,
+     "alpha": 0.47040906485475675
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 22,
+      "y": 0,
+      "w": 2,
+      "h": 21
+     },
+     "threshold": -9.480741500854492,
+     "polarity": 1,
+     "alpha": 0.5277623152031088
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 23,
+      "y": 18,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": 0.11422920227050781,
+     "polarity": 1,
+     "alpha": 0.5791915447180807
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 2,
+      "y": 1,
+      "w": 22,
+      "h": 23
+     },
+     "threshold": 104.85612106323242,
+     "polarity": -1,
+     "alpha": 0.47847793723341264
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 10,
+      "y": 12,
+      "w": 7,
+      "h": 6
+     },
+     "threshold": 3.39276123046875,
+     "polarity": -1,
+     "alpha": 0.53766703689048
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 17,
+      "w": 22,
+      "h": 7
+     },
+     "threshold": -40.277767181396484,
+     "polarity": 1,
+     "alpha": 0.5469234357037628
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 7,
+      "y": 5,
+      "w": 9,
+      "h": 18
+     },
+     "threshold": 29.352537155151367,
+     "polarity": 1,
+     "alpha": 0.512899577150417
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 15,
+      "w": 18,
+      "h": 9
+     },
+     "threshold": 76.26689147949219,
+     "polarity": -1,
+     "alpha": 0.46519342030536476
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 6,
+      "y": 3,
+      "w": 2,
+      "h": 1
+     },
+     "threshold": -2.86102294921875e-06,
+     "polarity": 1,
+     "alpha": 0.5590823374861844
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 3,
+      "y": 11,
+      "w": 15,
+      "h": 3
+     },
+     "threshold": -2.8337583541870117,
+     "polarity": 1,
+     "alpha": 0.4576945210685609
+    }
+   ],
+   "stats": {
+    "n_weak": 48,
+    "val_dr": 0.9974293059125964,
+    "val_fpr": 0.486,
+    "n_pos": 5172,
+    "n_neg": 4000,
+    "seconds": 215.3,
+    "est_overall_fpr": 4.131967472019272e-06
+   }
+  },
+  {
+   "threshold": 9.14499380623575,
+   "weak": [
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 4,
+      "y": 0,
+      "w": 15,
+      "h": 2
+     },
+     "threshold": -1.322939395904541,
+     "polarity": 1,
+     "alpha": 0.7343225858105735
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 10,
+      "y": 14,
+      "w": 3,
+      "h": 3
+     },
+     "threshold": 2.0389347076416016,
+     "polarity": -1,
+     "alpha": 0.6363454550363363
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 7,
+      "y": 3,
+      "w": 6,
+      "h": 9
+     },
+     "threshold": -7.005997657775879,
+     "polarity": 1,
+     "alpha": 0.6398620375924008
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 9,
+      "y": 21,
+      "w": 5,
+      "h": 3
+     },
+     "threshold": -1.3275185823440552,
+     "polarity": 1,
+     "alpha": 0.5650609846186972
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 0,
+      "y": 1,
+      "w": 1,
+      "h": 9
+     },
+     "threshold": -0.45676159858703613,
+     "polarity": -1,
+     "alpha": 0.5484722789763374
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 15,
+      "y": 5,
+      "w": 3,
+      "h": 3
+     },
+     "threshold": 2.240786075592041,
+     "polarity": -1,
+     "alpha": 0.5717058556044179
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 22,
+      "y": 0,
+      "w": 2,
+      "h": 1
+     },
+     "threshold": 0.056705474853515625,
+     "polarity": 1,
+     "alpha": 0.5709921244270117
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 1,
+      "w": 22,
+      "h": 23
+     },
+     "threshold": 198.9204559326172,
+     "polarity": -1,
+     "alpha": 0.5696786037536389
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 23,
+      "y": 1,
+      "w": 1,
+      "h": 6
+     },
+     "threshold": 0.006313323974609375,
+     "polarity": -1,
+     "alpha": 0.6037771777750415
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 23,
+      "y": 1,
+      "w": 1,
+      "h": 6
+     },
+     "threshold": 0.4082775115966797,
+     "polarity": 1,
+     "alpha": 0.5937865994205567
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 16,
+      "y": 5,
+      "w": 3,
+      "h": 3
+     },
+     "threshold": -1.5103874206542969,
+     "polarity": 1,
+     "alpha": 0.5684195250893488
+    },
+    {
+     "feature": {
+      "type": "diag",
+      "x": 5,
+      "y": 0,
+      "w": 6,
+      "h": 18
+     },
+     "threshold": -6.451999664306641,
+     "polarity": 1,
+     "alpha": 0.5753475260082852
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 0,
+      "y": 4,
+      "w": 1,
+      "h": 6
+     },
+     "threshold": 0.03975391387939453,
+     "polarity": -1,
+     "alpha": 0.5652618134187809
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 1,
+      "y": 4,
+      "w": 6,
+      "h": 1
+     },
+     "threshold": -1.6455439329147339,
+     "polarity": 1,
+     "alpha": 0.523179524795434
+    },
+    {
+     "feature": {
+      "type": "line_h",
+      "x": 8,
+      "y": 5,
+      "w": 3,
+      "h": 5
+     },
+     "threshold": 0.082366943359375,
+     "polarity": -1,
+     "alpha": 0.5105827620785007
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 0,
+      "w": 6,
+      "h": 23
+     },
+     "threshold": 61.9904842376709,
+     "polarity": -1,
+     "alpha": 0.5299818202628795
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 1,
+      "y": 9,
+      "w": 23,
+      "h": 15
+     },
+     "threshold": 9.356992721557617,
+     "polarity": 1,
+     "alpha": 0.6161724999662067
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 14,
+      "y": 0,
+      "w": 10,
+      "h": 23
+     },
+     "threshold": -115.35707473754883,
+     "polarity": 1,
+     "alpha": 0.5478506106558407
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 2,
+      "y": 12,
+      "w": 19,
+      "h": 6
+     },
+     "threshold": 6.39935302734375,
+     "polarity": -1,
+     "alpha": 0.605152343576159
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 14,
+      "y": 1,
+      "w": 10,
+      "h": 5
+     },
+     "threshold": 22.36652374267578,
+     "polarity": -1,
+     "alpha": 0.5493728671673699
+    },
+    {
+     "feature": {
+      "type": "line_h",
+      "x": 11,
+      "y": 9,
+      "w": 9,
+      "h": 1
+     },
+     "threshold": 1.552469253540039,
+     "polarity": -1,
+     "alpha": 0.5102943988583007
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 0,
+      "w": 2,
+      "h": 15
+     },
+     "threshold": 8.707230567932129,
+     "polarity": -1,
+     "alpha": 0.5777689991125187
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 5,
+      "y": 14,
+      "w": 1,
+      "h": 3
+     },
+     "threshold": -0.24457979202270508,
+     "polarity": -1,
+     "alpha": 0.6251274951393843
+    },
+    {
+     "feature": {
+      "type": "line_h",
+      "x": 10,
+      "y": 7,
+      "w": 3,
+      "h": 3
+     },
+     "threshold": 0.47011375427246094,
+     "polarity": -1,
+     "alpha": 0.5326793899793879
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 18,
+      "y": 20,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": 1.1444091796875e-05,
+     "polarity": -1,
+     "alpha": 0.5398289977900304
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 18,
+      "y": 0,
+      "w": 6,
+      "h": 5
+     },
+     "threshold": -14.285065174102783,
+     "polarity": 1,
+     "alpha": 0.4954305276994116
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 23,
+      "y": 22,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": 0.143096923828125,
+     "polarity": 1,
+     "alpha": 0.5814166133687179
+    },
+    {
+     "feature": {
+      "type": "line_h",
+      "x": 12,
+      "y": 5,
+      "w": 3,
+      "h": 5
+     },
+     "threshold": 0.20593929290771484,
+     "polarity": -1,
+     "alpha": 0.532884622757455
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 9,
+      "y": 20,
+      "w": 5,
+      "h": 3
+     },
+     "threshold": -1.437774896621704,
+     "polarity": 1,
+     "alpha": 0.5112634478224288
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 23,
+      "y": 22,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": -0.031687259674072266,
+     "polarity": -1,
+     "alpha": 0.5656509911397263
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 0,
+      "w": 10,
+      "h": 21
+     },
+     "threshold": 118.6302604675293,
+     "polarity": -1,
+     "alpha": 0.5351651714571888
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 5,
+      "y": 21,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": 9.5367431640625e-06,
+     "polarity": -1,
+     "alpha": 0.5499769339170266
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 9,
+      "y": 3,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": -0.006267070770263672,
+     "polarity": 1,
+     "alpha": 0.49625627922926546
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 14,
+      "y": 4,
+      "w": 2,
+      "h": 5
+     },
+     "threshold": 0.15487098693847656,
+     "polarity": -1,
+     "alpha": 0.4644217279543988
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 2,
+      "y": 1,
+      "w": 22,
+      "h": 23
+     },
+     "threshold": -169.75655364990234,
+     "polarity": 1,
+     "alpha": 0.5242244631002805
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 15,
+      "y": 12,
+      "w": 1,
+      "h": 10
+     },
+     "threshold": 0.7929496765136719,
+     "polarity": -1,
+     "alpha": 0.552145085411847
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 1,
+      "y": 1,
+      "w": 22,
+      "h": 23
+     },
+     "threshold": 100.27568435668945,
+     "polarity": -1,
+     "alpha": 0.5121218137446545
+    },
+    {
+     "feature": {
+      "type": "diag",
+      "x": 7,
+      "y": 10,
+      "w": 10,
+      "h": 14
+     },
+     "threshold": -10.120338439941406,
+     "polarity": -1,
+     "alpha": 0.5817146388730524
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 7,
+      "y": 5,
+      "w": 1,
+      "h": 3
+     },
+     "threshold": -0.6628119945526123,
+     "polarity": 1,
+     "alpha": 0.5142213854413693
+    }
+   ],
+   "stats": {
+    "n_weak": 39,
+    "val_dr": 0.9974226804123711,
+    "val_fpr": 0.4193979933110368,
+    "n_pos": 5172,
+    "n_neg": 2992,
+    "seconds": 190.3,
+    "est_overall_fpr": 1.7329388661913601e-06
+   }
+  },
+  {
+   "threshold": 6.981265847315411,
+   "weak": [
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 9,
+      "y": 4,
+      "w": 5,
+      "h": 18
+     },
+     "threshold": 6.29142951965332,
+     "polarity": -1,
+     "alpha": 0.636394970882509
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 6,
+      "y": 4,
+      "w": 13,
+      "h": 3
+     },
+     "threshold": -7.383056640625,
+     "polarity": 1,
+     "alpha": 0.6850029041067605
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 6,
+      "y": 7,
+      "w": 1,
+      "h": 10
+     },
+     "threshold": -3.465987205505371,
+     "polarity": 1,
+     "alpha": 0.5759337872309087
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 10,
+      "y": 15,
+      "w": 5,
+      "h": 3
+     },
+     "threshold": -2.1337738037109375,
+     "polarity": 1,
+     "alpha": 0.6368601406388599
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 9,
+      "y": 10,
+      "w": 11,
+      "h": 2
+     },
+     "threshold": -2.5418453216552734,
+     "polarity": 1,
+     "alpha": 0.6441957971472131
+    },
+    {
+     "feature": {
+      "type": "line_h",
+      "x": 9,
+      "y": 9,
+      "w": 3,
+      "h": 1
+     },
+     "threshold": 0.1744583249092102,
+     "polarity": -1,
+     "alpha": 0.6061728268357575
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 0,
+      "w": 6,
+      "h": 1
+     },
+     "threshold": 4.396154403686523,
+     "polarity": -1,
+     "alpha": 0.5285067773600095
+    },
+    {
+     "feature": {
+      "type": "line_h",
+      "x": 7,
+      "y": 6,
+      "w": 3,
+      "h": 3
+     },
+     "threshold": 6.67572021484375e-06,
+     "polarity": -1,
+     "alpha": 0.6329972462265592
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 1,
+      "y": 0,
+      "w": 10,
+      "h": 5
+     },
+     "threshold": -21.4915132522583,
+     "polarity": 1,
+     "alpha": 0.5316535182158544
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 0,
+      "y": 20,
+      "w": 3,
+      "h": 3
+     },
+     "threshold": -0.33341026306152344,
+     "polarity": -1,
+     "alpha": 0.5680531563971067
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 0,
+      "w": 10,
+      "h": 21
+     },
+     "threshold": 112.9769287109375,
+     "polarity": -1,
+     "alpha": 0.6459077707431844
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 1,
+      "y": 1,
+      "w": 21,
+      "h": 2
+     },
+     "threshold": 0.057773053646087646,
+     "polarity": 1,
+     "alpha": 0.6077609850632497
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 14,
+      "y": 12,
+      "w": 10,
+      "h": 11
+     },
+     "threshold": -37.95352554321289,
+     "polarity": 1,
+     "alpha": 0.5730064151541261
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 16,
+      "y": 7,
+      "w": 1,
+      "h": 10
+     },
+     "threshold": -3.5027408599853516,
+     "polarity": 1,
+     "alpha": 0.5862782213438994
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 18,
+      "y": 6,
+      "w": 6,
+      "h": 9
+     },
+     "threshold": 18.402990341186523,
+     "polarity": -1,
+     "alpha": 0.5707533842804422
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 9,
+      "y": 14,
+      "w": 9,
+      "h": 6
+     },
+     "threshold": 16.774721145629883,
+     "polarity": 1,
+     "alpha": 0.6113556573238217
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 0,
+      "y": 1,
+      "w": 22,
+      "h": 23
+     },
+     "threshold": 198.9371337890625,
+     "polarity": -1,
+     "alpha": 0.6091227437032464
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 23,
+      "y": 1,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": -0.029331207275390625,
+     "polarity": -1,
+     "alpha": 0.6113820586982874
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 2,
+      "y": 12,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": 3.337860107421875e-06,
+     "polarity": -1,
+     "alpha": 0.529419382600664
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 12,
+      "y": 13,
+      "w": 1,
+      "h": 3
+     },
+     "threshold": -0.43276023864746094,
+     "polarity": 1,
+     "alpha": 0.5335218732917134
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 0,
+      "y": 22,
+      "w": 3,
+      "h": 2
+     },
+     "threshold": -0.06179618835449219,
+     "polarity": -1,
+     "alpha": 0.5284404864555603
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 4,
+      "y": 3,
+      "w": 1,
+      "h": 21
+     },
+     "threshold": -6.293767929077148,
+     "polarity": 1,
+     "alpha": 0.5272179483013741
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 11,
+      "y": 17,
+      "w": 5,
+      "h": 3
+     },
+     "threshold": 2.256110191345215,
+     "polarity": -1,
+     "alpha": 0.5173390734186237
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 0,
+      "y": 0,
+      "w": 1,
+      "h": 9
+     },
+     "threshold": -0.44687318801879883,
+     "polarity": -1,
+     "alpha": 0.5442179291537659
+    },
+    {
+     "feature": {
+      "type": "line_v",
+      "x": 8,
+      "y": 17,
+      "w": 11,
+      "h": 3
+     },
+     "threshold": -1.0653190612792969,
+     "polarity": 1,
+     "alpha": 0.5689749582189494
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 19,
+      "y": 16,
+      "w": 1,
+      "h": 2
+     },
+     "threshold": 0.00628662109375,
+     "polarity": -1,
+     "alpha": 0.5347406555910088
+    },
+    {
+     "feature": {
+      "type": "edge_h",
+      "x": 18,
+      "y": 1,
+      "w": 6,
+      "h": 5
+     },
+     "threshold": -22.41661548614502,
+     "polarity": 1,
+     "alpha": 0.5623037731288517
+    },
+    {
+     "feature": {
+      "type": "edge_v",
+      "x": 0,
+      "y": 11,
+      "w": 1,
+      "h": 6
+     },
+     "threshold": 0.4846099317073822,
+     "polarity": 1,
+     "alpha": 0.6378991112682522
+    }
+   ],
+   "stats": {
+    "n_weak": 28,
+    "val_dr": 0.9974160206718347,
+    "val_fpr": 0.4772344013490725,
+    "n_pos": 5167,
+    "n_neg": 1188,
+    "seconds": 129.5,
+    "est_overall_fpr": 8.270180423813742e-07
+   }
+  }
+ ]
+}
