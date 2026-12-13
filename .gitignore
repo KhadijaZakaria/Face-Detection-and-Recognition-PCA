@@ -1,0 +1,51 @@
+# Python environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+
+# ----------------------------------------------------------------------------
+# Project additions
+# ----------------------------------------------------------------------------
+
+# Local secrets and environment files (example/template files stay tracked)
+.env.*
+!.env.example
+!.env.template
+!.env.sample
+*.pem
+*.key
+*.p12
+credentials.json
+secrets/
+
+# Logs, temporary and backup files
+logs/
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# Local runtime data and generated outputs
+runs/
+outputs/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
