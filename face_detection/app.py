@@ -31,6 +31,21 @@ from .detector import (CASCADES, DetectorConfig, FaceDetector, read_image,
                        to_recognition_format, write_image)
 from .viewer import ImageViewer, qimage_from_array
 
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+DEFAULT_RECOG_MODEL = REPO_ROOT / "models" / "recognition" / "eigenfaces_model.npz"
+
+try:
+    from recognition import VALID_METRICS as RECOG_METRICS
+    from recognition import EigenfaceRecognizer
+except Exception as _rec_exc:  # keep detector UI functional if recognition is unavailable
+    EigenfaceRecognizer = None
+    RECOG_METRICS = ("euclidean", "cosine", "mahalanobis")
+    _RECOG_IMPORT_ERROR = str(_rec_exc)
+else:
+    _RECOG_IMPORT_ERROR = ""
+
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff", ".webp"}
 ROTATION_CHOICES = [("Off", 0), ("± 15°", 15), ("± 30°", 30), ("± 45°", 45)]
 PREPROCESS_CHOICES = [("Grayscale only", "grayscale"), ("Histogram equalization", "equalize"), ("CLAHE", "clahe")]
@@ -245,13 +260,21 @@ class _DetectJob(QRunnable):
 
 # ---------------------------------------------------------------------------- face dialog
 class FaceDialog(QDialog):
-    def __init__(self, parent, title: str, crop: np.ndarray, save_cb):
+    def __init__(self, parent, title: str, crop: np.ndarray, save_cb, prediction=None):
         super().__init__(parent)
         self.setWindowTitle(title)
         self.setModal(True)
         lay = QVBoxLayout(self)
         lay.setContentsMargins(18, 18, 18, 18)
         lay.setSpacing(14)
+        if prediction is not None:
+            ident = f"Subject {prediction.identity}" if prediction.is_known else "Unknown (impostor)"
+            badge = QLabel(
+                f"Prediction: {ident}   ·   distance = {prediction.distance:.3f}   ·   "
+                f"similarity = {prediction.similarity * 100:.1f}%"
+            )
+            badge.setObjectName("param")
+            lay.addWidget(badge)
         row = QHBoxLayout()
         row.setSpacing(20)
         recog = (to_recognition_format(crop) * 255).round().astype(np.uint8)
@@ -295,6 +318,9 @@ class MainWindow(QMainWindow):
         self.settings = QSettings("FaceDetectionPCA", "DetectorApp")
 
         self.detector = FaceDetector()          # cascades loaded once, reused for every detection
+        self.recognizer = None
+        self.recog_error = ""
+        self._load_recognizer()
         self.pool = QThreadPool.globalInstance()
         self.signals = _Signals()
         self.signals.done.connect(self._on_done)
@@ -306,6 +332,7 @@ class MainWindow(QMainWindow):
         self.image_path: Path | None = None
         self.result = None
         self.crops: list[np.ndarray] = []
+        self.predictions: list = []
         self.cfg = DetectorConfig()
         self._dataset_files: list[Path] = []
         self._timer = QTimer(self, singleShot=True, interval=250)
@@ -407,8 +434,13 @@ class MainWindow(QMainWindow):
         top.addSpacing(6)
         top.addWidget(actual)
         top.addStretch(1)
-        self.stat_faces, self.stat_time, self.stat_size = Stat("Faces detected"), Stat("Detection time"), Stat("Image size")
-        for s in (self.stat_faces, self.stat_time, self.stat_size):
+        self.stat_faces, self.stat_time, self.stat_size, self.stat_recog = (
+            Stat("Faces detected"),
+            Stat("Detection time"),
+            Stat("Image size"),
+            Stat("Recognition"),
+        )
+        for s in (self.stat_faces, self.stat_time, self.stat_size, self.stat_recog):
             top.addWidget(s)
             top.addSpacing(8)
         lay.addLayout(top)
@@ -460,10 +492,10 @@ class MainWindow(QMainWindow):
         self.face_list.setWrapping(False)
         self.face_list.setResizeMode(QListWidget.Adjust)
         self.face_list.setIconSize(QSize(84, 84))
-        self.face_list.setGridSize(QSize(120, 124))
+        self.face_list.setGridSize(QSize(144, 136))
         self.face_list.setSpacing(4)
         self.face_list.setMovement(QListWidget.Static)
-        self.face_list.setFixedHeight(142)
+        self.face_list.setFixedHeight(154)
         self.face_list.setHorizontalScrollMode(QListWidget.ScrollPerPixel)
         self.face_list.currentRowChanged.connect(self._on_face_row)
         self.face_list.itemDoubleClicked.connect(lambda _: self.show_face_dialog())
@@ -526,6 +558,36 @@ class MainWindow(QMainWindow):
         self.w_margin = NumberRow(0, 50, 0, 1, 0, suffix=" %")
         bl.addWidget(card("Crops", param("Crop margin", self.w_margin,
             "Extra context around each face in saved crops. Keep 0 % for the recognition pipeline.")))
+
+        max_k = self.recognizer.pca.max_components if self.recognizer is not None else 500
+        init_k = self.recognizer.active_n_components if self.recognizer is not None else 150
+        init_metric = self.recognizer.metric if self.recognizer is not None else "euclidean"
+        self.lbl_recog_status = QLabel(self._recog_status_text())
+        self.lbl_recog_status.setObjectName("hint")
+        self.lbl_recog_status.setWordWrap(True)
+        self.w_recog_k = NumberRow(5, max_k, init_k, 5, 0)
+        self.w_recog_metric = QComboBox()
+        for m in RECOG_METRICS:
+            self.w_recog_metric.addItem(m.capitalize(), m)
+        self.w_recog_metric.setCurrentIndex(max(0, self.w_recog_metric.findData(init_metric)))
+        self.w_recog_thr_on = QCheckBox("Reject unknown faces above threshold")
+        self.w_recog_thr = NumberRow(0.05, 30.0, 12.38, 0.25, 2)
+        self.p_recog_thr = param("Distance threshold", self.w_recog_thr,
+            "Faces with nearest-neighbor PCA distance above this are labeled Unknown.")
+        self.w_recog_k.changed.connect(self._recognition_settings_changed)
+        self.w_recog_metric.currentIndexChanged.connect(self._recognition_settings_changed)
+        self.w_recog_thr_on.toggled.connect(self._recognition_settings_changed)
+        self.w_recog_thr.changed.connect(self._recognition_settings_changed)
+        rec_card = card(
+            "Recognition (Eigenfaces)",
+            self.lbl_recog_status,
+            param("Principal components (K)", self.w_recog_k, "Number of eigenfaces used for projection."),
+            param("Distance metric", self.w_recog_metric, "PCA-space distance used by 1-NN matching."),
+            self.w_recog_thr_on,
+            self.p_recog_thr,
+        )
+        rec_card.setEnabled(self.recognizer is not None)
+        bl.addWidget(rec_card)
         bl.addStretch(1)
 
         scroll = QScrollArea()
@@ -626,6 +688,54 @@ class MainWindow(QMainWindow):
             w.setEnabled(clahe)
         multi = self.w_profile.isChecked() or self.w_rot.currentData() > 0
         self.p_iou.setEnabled(multi)
+        thr_on = self.w_recog_thr_on.isChecked()
+        self.p_recog_thr.setEnabled(self.recognizer is not None and thr_on)
+
+    # -- recognition integration -------------------------------------------------------------
+    def _load_recognizer(self) -> None:
+        if EigenfaceRecognizer is None:
+            self.recog_error = f"Recognition package unavailable: {_RECOG_IMPORT_ERROR}"
+            return
+        if not DEFAULT_RECOG_MODEL.is_file():
+            self.recog_error = "Trained model not found. Run: python -m scripts.train_recognizer"
+            return
+        try:
+            self.recognizer = EigenfaceRecognizer.load(DEFAULT_RECOG_MODEL)
+        except Exception as exc:
+            self.recognizer = None
+            self.recog_error = f"Failed to load PCA model: {exc}"
+
+    def _recog_status_text(self) -> str:
+        if self.recognizer is None:
+            return self.recog_error or "Recognition unavailable."
+        assert self.recognizer.pca is not None
+        return (
+            f"Loaded Eigenfaces model · {self.recognizer.pca.n_samples_} train faces · "
+            f"max K={self.recognizer.pca.max_components}"
+        )
+
+    def _recognition_settings_changed(self) -> None:
+        self._sync_enabled()
+        if self.crops:
+            self._run_recognition()
+            self._fill_faces()
+
+    def _run_recognition(self) -> None:
+        if self.recognizer is None or not self.crops:
+            self.predictions = []
+            self.stat_recog.set("–" if self.recognizer is not None else "No model")
+            return
+        k = int(self.w_recog_k.value())
+        metric = self.w_recog_metric.currentData() or "euclidean"
+        thr = float(self.w_recog_thr.value()) if self.w_recog_thr_on.isChecked() else None
+        preds, _ = self.recognizer.predict_crops(self.crops, n_components=k, metric=metric, threshold=thr)
+        self.predictions = preds
+        if self.result and self.result.faces:
+            best_idx = max(range(len(self.result.faces)), key=lambda idx: self.result.faces[idx].size)
+            p = preds[best_idx]
+            self.stat_recog.set(f"Subject {p.identity}" if p.is_known else "Unknown")
+        else:
+            self.stat_recog.set("–")
 
     def _settings_changed(self) -> None:
         # keep max >= min when a maximum is set
@@ -729,12 +839,14 @@ class MainWindow(QMainWindow):
         self.image, self.image_path = img, Path(path)
         self.result = None
         self.crops = []
+        self.predictions = []
+        self.stat_recog.set("–" if self.recognizer is not None else "No model")
         self.viewer.set_image(self._display_image())
         self.viewer.set_faces([])
         self._fill_faces()
         h, w = img.shape[:2]
         self.stat_size.set(f"{w}×{h}")
-        self.setWindowTitle(f"Face Detection · {Path(path).name}")
+        self.setWindowTitle(f"Face Detection & Recognition · {Path(path).name}")
         self.detect()
 
     # -- detection ---------------------------------------------------------------------------
@@ -769,11 +881,19 @@ class MainWindow(QMainWindow):
         if token == self._token:
             self.result = result
             self.crops = [self.detector.crop(self.image, f, self.cfg.crop_margin) for f in result.faces]
+            self._run_recognition()
             self.stat_faces.set(str(len(result.faces)))
             self.stat_time.set(f"{result.time_ms:.0f} ms")
             self._fill_faces()
             self._refresh_view()
-            self.statusBar().showMessage(f"{len(result.faces)} face(s) in {result.time_ms:.1f} ms")
+            if self.predictions:
+                p0 = self.predictions[0]
+                lbl0 = f"Subject {p0.identity}" if p0.is_known else "Unknown"
+                self.statusBar().showMessage(
+                    f"{len(result.faces)} face(s) in {result.time_ms:.1f} ms · #1 → {lbl0} (d={p0.distance:.2f})"
+                )
+            else:
+                self.statusBar().showMessage(f"{len(result.faces)} face(s) in {result.time_ms:.1f} ms")
         if self._dirty or token != self._token:
             self._dirty = False
             self.detect()
@@ -808,8 +928,16 @@ class MainWindow(QMainWindow):
         for i, (f, crop) in enumerate(zip(faces, self.crops), 1):
             pix = QPixmap.fromImage(qimage_from_array(crop)).scaled(84, 84, Qt.KeepAspectRatio, Qt.SmoothTransformation)
             tag = " · profile" if f.view == "profile" else (f" · {f.angle:+d}°" if f.angle else "")
-            it = QListWidgetItem(QIcon(pix), f"#{i}  {crop.shape[1]}×{crop.shape[0]}{tag}")
-            it.setToolTip(f"score {f.score:.2f} · box x={f.x} y={f.y} w={f.w} h={f.h}\nDouble-click to enlarge")
+            pred = self.predictions[i - 1] if i - 1 < len(self.predictions) else None
+            if pred is not None:
+                ident = f"Subject {pred.identity}" if pred.is_known else "Unknown"
+                label = f"#{i} {ident}\nd={pred.distance:.2f} · sim={pred.similarity * 100:.0f}%"
+                rec_tip = f"\n{ident} · distance {pred.distance:.3f} · similarity {pred.similarity * 100:.1f}%"
+            else:
+                label = f"#{i}  {crop.shape[1]}×{crop.shape[0]}{tag}"
+                rec_tip = ""
+            it = QListWidgetItem(QIcon(pix), label)
+            it.setToolTip(f"score {f.score:.2f} · box x={f.x} y={f.y} w={f.w} h={f.h}{rec_tip}\nDouble-click to enlarge")
             self.face_list.addItem(it)
         self.face_list.blockSignals(False)
         self._update_save_buttons()
@@ -879,9 +1007,15 @@ class MainWindow(QMainWindow):
             write_image(out / f"{self._stem()}_detector_input.png", self.result.detector_input)
             for i in range(len(self.crops)):
                 write_image(out / f"{self._stem()}_face{i + 1:02d}.png", self.crops[i])
+            face_records = []
+            for idx, f in enumerate(self.result.faces):
+                rec = f.to_dict()
+                if idx < len(self.predictions):
+                    rec["recognition"] = self.predictions[idx].to_dict()
+                face_records.append(rec)
             summary = {"image": self.image_path.name if self.image_path else None,
                        "image_size": list(self.result.image_size), "time_ms": round(self.result.time_ms, 2),
-                       "settings": asdict(self.cfg), "faces": [f.to_dict() for f in self.result.faces]}
+                       "settings": asdict(self.cfg), "faces": face_records}
             (out / f"{self._stem()}_detections.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
         except Exception as exc:
             QMessageBox.critical(self, "Save failed", str(exc))
@@ -900,8 +1034,9 @@ class MainWindow(QMainWindow):
     def show_face_dialog(self) -> None:
         i = self.face_list.currentRow()
         if 0 <= i < len(self.crops):
+            pred = self.predictions[i] if i < len(self.predictions) else None
             dlg = FaceDialog(self, f"Face #{i + 1}", self.crops[i],
-                             lambda recog, i=i: self.save_selected(recog))
+                             lambda recog, i=i: self.save_selected(recog), prediction=pred)
             dlg.exec()
 
     # -- drag & drop -------------------------------------------------------------------------
