@@ -46,7 +46,7 @@ except Exception as _rec_exc:  # keep detector UI functional if recognition is u
 else:
     _RECOG_IMPORT_ERROR = ""
 
-IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff", ".webp"}
+IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff", ".webp", ".pgm", ".ppm", ".pbm"}
 ROTATION_CHOICES = [("Off", 0), ("± 15°", 15), ("± 30°", 30), ("± 45°", 45)]
 PREPROCESS_CHOICES = [("Grayscale only", "grayscale"), ("Histogram equalization", "equalize"), ("CLAHE", "clahe")]
 

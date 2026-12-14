@@ -68,13 +68,14 @@ def _evaluate_raw_e2e(
 ) -> dict:
     """Run Member 2's FaceDetector + recognition on available raw test photos."""
     raw_dir = ROOT / "data" / "raw"
-    pattern = re.compile(r"^(\d+)-(\d+)\.(jpg|jpeg|png)$", re.IGNORECASE)
 
     available: list[tuple[Path, int]] = []
     for p_str, lbl in zip(test_paths, test_labels):
-        name = Path(str(p_str).replace("\\", "/")).name
-        cand = raw_dir / name
-        if cand.is_file() and pattern.match(name):
+        rel = Path(str(p_str).replace("\\", "/"))
+        cand = ROOT / rel
+        if not cand.is_file():
+            cand = raw_dir / rel.name
+        if cand.is_file():
             available.append((cand, int(lbl)))
 
     if not available:
