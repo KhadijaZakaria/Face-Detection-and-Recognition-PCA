@@ -224,6 +224,7 @@ def param(title: str, widget: QWidget, hint: str) -> QWidget:
     lay.addWidget(widget)
     lay.addWidget(h)
     box.title_label = t
+    box.hint_label = h
     return box
 
 
@@ -565,7 +566,7 @@ class MainWindow(QMainWindow):
         self.lbl_recog_status = QLabel(self._recog_status_text())
         self.lbl_recog_status.setObjectName("hint")
         self.lbl_recog_status.setWordWrap(True)
-        self.w_recog_k = NumberRow(5, max_k, init_k, 5, 0)
+        self.w_recog_k = NumberRow(1, max_k, init_k, 1, 0)
         self.w_recog_metric = QComboBox()
         for m in RECOG_METRICS:
             self.w_recog_metric.addItem(m.capitalize(), m)
@@ -574,6 +575,7 @@ class MainWindow(QMainWindow):
         self.w_recog_thr = NumberRow(0.05, 30.0, 12.38, 0.25, 2)
         self.p_recog_thr = param("Distance threshold", self.w_recog_thr,
             "Faces with nearest-neighbor PCA distance above this are labeled Unknown.")
+        self.p_recog_k = param("Principal components (K)", self.w_recog_k, self._recog_k_hint(init_k))
         self.w_recog_k.changed.connect(self._recognition_settings_changed)
         self.w_recog_metric.currentIndexChanged.connect(self._recognition_settings_changed)
         self.w_recog_thr_on.toggled.connect(self._recognition_settings_changed)
@@ -581,7 +583,7 @@ class MainWindow(QMainWindow):
         rec_card = card(
             "Recognition (Eigenfaces)",
             self.lbl_recog_status,
-            param("Principal components (K)", self.w_recog_k, "Number of eigenfaces used for projection."),
+            self.p_recog_k,
             param("Distance metric", self.w_recog_metric, "PCA-space distance used by 1-NN matching."),
             self.w_recog_thr_on,
             self.p_recog_thr,
@@ -714,8 +716,16 @@ class MainWindow(QMainWindow):
             f"max K={self.recognizer.pca.max_components}"
         )
 
+    def _recog_k_hint(self, k: int | None = None) -> str:
+        if self.recognizer is None or self.recognizer.pca is None:
+            return "Number of eigenfaces used for projection."
+        val = int(self.w_recog_k.value()) if k is None else int(k)
+        cum_var = float(self.recognizer.pca.cumulative_variance_ratio(val)[-1]) * 100.0
+        return f"K = {val} captures {cum_var:.2f}% of cumulative training variance."
+
     def _recognition_settings_changed(self) -> None:
         self._sync_enabled()
+        self.p_recog_k.hint_label.setText(self._recog_k_hint())
         if self.crops:
             self._run_recognition()
             self._fill_faces()
