@@ -1,0 +1,457 @@
+{
+  "model_path": "C:\\Users\\rowid\\Downloads\\computervision\\tasks\\project\\Face-Detection-and-Recognition-PCA\\models\\recognition\\eigenfaces_model.npz",
+  "active_n_components": 20,
+  "metric": "euclidean",
+  "max_pca_rank": 244,
+  "active_cumulative_variance_ratio": 0.6795389146880614,
+  "val_closed_set": {
+    "n_components": 20,
+    "metric": "euclidean",
+    "accuracy": 0.8571428571428571,
+    "n_correct": 30,
+    "n_total": 35,
+    "mean_correct_distance": 5.821553022252031,
+    "mean_incorrect_distance": 10.736422513317693,
+    "detected_accuracy": 0.8787878787878788,
+    "fallback_accuracy": 0.5
+  },
+  "test_closed_set": {
+    "n_components": 20,
+    "metric": "euclidean",
+    "accuracy": 0.8714285714285714,
+    "n_correct": 61,
+    "n_total": 70,
+    "mean_correct_distance": 6.519614401417942,
+    "mean_incorrect_distance": 11.68078306470998,
+    "detected_accuracy": 0.9137931034482759,
+    "fallback_accuracy": 0.6666666666666666
+  },
+  "k_sweep_val": [
+    {
+      "n_components": 5,
+      "metric": "euclidean",
+      "accuracy": 0.6,
+      "n_correct": 21,
+      "n_total": 35,
+      "mean_correct_distance": 2.4766879135147226,
+      "mean_incorrect_distance": 3.4370974238108967,
+      "detected_accuracy": 0.6060606060606061,
+      "fallback_accuracy": 0.5,
+      "cumulative_variance_ratio": 0.4180524796582644,
+      "reconstruction_mse": 0.02892489624663398
+    },
+    {
+      "n_components": 10,
+      "metric": "euclidean",
+      "accuracy": 0.8,
+      "n_correct": 28,
+      "n_total": 35,
+      "mean_correct_distance": 4.308574071562387,
+      "mean_incorrect_distance": 7.355399757296878,
+      "detected_accuracy": 0.8181818181818182,
+      "fallback_accuracy": 0.5,
+      "cumulative_variance_ratio": 0.5463929580154742,
+      "reconstruction_mse": 0.023062762985749337
+    },
+    {
+      "n_components": 20,
+      "metric": "euclidean",
+      "accuracy": 0.8571428571428571,
+      "n_correct": 30,
+      "n_total": 35,
+      "mean_correct_distance": 5.821553022252031,
+      "mean_incorrect_distance": 10.736422513317693,
+      "detected_accuracy": 0.8787878787878788,
+      "fallback_accuracy": 0.5,
+      "cumulative_variance_ratio": 0.6795389146880614,
+      "reconstruction_mse": 0.01794564197264705
+    },
+    {
+      "n_components": 30,
+      "metric": "euclidean",
+      "accuracy": 0.8571428571428571,
+      "n_correct": 30,
+      "n_total": 35,
+      "mean_correct_distance": 6.681240338109635,
+      "mean_incorrect_distance": 11.874849108329816,
+      "detected_accuracy": 0.8787878787878788,
+      "fallback_accuracy": 0.5,
+      "cumulative_variance_ratio": 0.7536909592591081,
+      "reconstruction_mse": 0.015380196349396899
+    },
+    {
+      "n_components": 50,
+      "metric": "euclidean",
+      "accuracy": 0.8571428571428571,
+      "n_correct": 30,
+      "n_total": 35,
+      "mean_correct_distance": 7.877093904165301,
+      "mean_incorrect_distance": 13.72498540090093,
+      "detected_accuracy": 0.8787878787878788,
+      "fallback_accuracy": 0.5,
+      "cumulative_variance_ratio": 0.8380871456418792,
+      "reconstruction_mse": 0.01244779003389376
+    },
+    {
+      "n_components": 75,
+      "metric": "euclidean",
+      "accuracy": 0.8285714285714286,
+      "n_correct": 29,
+      "n_total": 35,
+      "mean_correct_distance": 8.738201547050732,
+      "mean_incorrect_distance": 14.374017089089534,
+      "detected_accuracy": 0.8484848484848485,
+      "fallback_accuracy": 0.5,
+      "cumulative_variance_ratio": 0.8947774429216695,
+      "reconstruction_mse": 0.010666068232011355
+    },
+    {
+      "n_components": 100,
+      "metric": "euclidean",
+      "accuracy": 0.8571428571428571,
+      "n_correct": 30,
+      "n_total": 35,
+      "mean_correct_distance": 9.45208216285365,
+      "mean_incorrect_distance": 16.077699833392835,
+      "detected_accuracy": 0.8787878787878788,
+      "fallback_accuracy": 0.5,
+      "cumulative_variance_ratio": 0.9300790082163694,
+      "reconstruction_mse": 0.009683601009064378
+    },
+    {
+      "n_components": 150,
+      "metric": "euclidean",
+      "accuracy": 0.8571428571428571,
+      "n_correct": 30,
+      "n_total": 35,
+      "mean_correct_distance": 10.310498344036308,
+      "mean_incorrect_distance": 16.906899318290584,
+      "detected_accuracy": 0.8787878787878788,
+      "fallback_accuracy": 0.5,
+      "cumulative_variance_ratio": 0.9709905502172441,
+      "reconstruction_mse": 0.008512323679580573
+    },
+    {
+      "n_components": 200,
+      "metric": "euclidean",
+      "accuracy": 0.8571428571428571,
+      "n_correct": 30,
+      "n_total": 35,
+      "mean_correct_distance": 10.823399116518102,
+      "mean_incorrect_distance": 17.431227782182557,
+      "detected_accuracy": 0.8787878787878788,
+      "fallback_accuracy": 0.5,
+      "cumulative_variance_ratio": 0.9915326549818247,
+      "reconstruction_mse": 0.007748955887619068
+    }
+  ],
+  "k_sweep_test": [
+    {
+      "n_components": 5,
+      "metric": "euclidean",
+      "accuracy": 0.5857142857142857,
+      "n_correct": 41,
+      "n_total": 70,
+      "mean_correct_distance": 3.3367928717509336,
+      "mean_incorrect_distance": 3.7894114854425927,
+      "detected_accuracy": 0.5517241379310345,
+      "fallback_accuracy": 0.75,
+      "cumulative_variance_ratio": 0.4180524796582644,
+      "reconstruction_mse": 0.030075200064007362
+    },
+    {
+      "n_components": 10,
+      "metric": "euclidean",
+      "accuracy": 0.8142857142857143,
+      "n_correct": 57,
+      "n_total": 70,
+      "mean_correct_distance": 5.0777343770972,
+      "mean_incorrect_distance": 7.306458334787345,
+      "detected_accuracy": 0.8448275862068966,
+      "fallback_accuracy": 0.6666666666666666,
+      "cumulative_variance_ratio": 0.5463929580154742,
+      "reconstruction_mse": 0.02436997385265117
+    },
+    {
+      "n_components": 20,
+      "metric": "euclidean",
+      "accuracy": 0.8714285714285714,
+      "n_correct": 61,
+      "n_total": 70,
+      "mean_correct_distance": 6.519614401417942,
+      "mean_incorrect_distance": 11.68078306470998,
+      "detected_accuracy": 0.9137931034482759,
+      "fallback_accuracy": 0.6666666666666666,
+      "cumulative_variance_ratio": 0.6795389146880614,
+      "reconstruction_mse": 0.01880961393626698
+    },
+    {
+      "n_components": 30,
+      "metric": "euclidean",
+      "accuracy": 0.8714285714285714,
+      "n_correct": 61,
+      "n_total": 70,
+      "mean_correct_distance": 7.324558460563184,
+      "mean_incorrect_distance": 13.935774239886667,
+      "detected_accuracy": 0.9310344827586207,
+      "fallback_accuracy": 0.5833333333333334,
+      "cumulative_variance_ratio": 0.7536909592591081,
+      "reconstruction_mse": 0.016010652774686482
+    },
+    {
+      "n_components": 50,
+      "metric": "euclidean",
+      "accuracy": 0.9,
+      "n_correct": 63,
+      "n_total": 70,
+      "mean_correct_distance": 8.776622361020639,
+      "mean_incorrect_distance": 15.995339491042131,
+      "detected_accuracy": 0.9482758620689655,
+      "fallback_accuracy": 0.6666666666666666,
+      "cumulative_variance_ratio": 0.8380871456418792,
+      "reconstruction_mse": 0.012966605330597906
+    },
+    {
+      "n_components": 75,
+      "metric": "euclidean",
+      "accuracy": 0.9,
+      "n_correct": 63,
+      "n_total": 70,
+      "mean_correct_distance": 9.728001262059415,
+      "mean_incorrect_distance": 17.112398344516645,
+      "detected_accuracy": 0.9482758620689655,
+      "fallback_accuracy": 0.6666666666666666,
+      "cumulative_variance_ratio": 0.8947774429216695,
+      "reconstruction_mse": 0.011183231069600189
+    },
+    {
+      "n_components": 100,
+      "metric": "euclidean",
+      "accuracy": 0.8714285714285714,
+      "n_correct": 61,
+      "n_total": 70,
+      "mean_correct_distance": 10.034152282082443,
+      "mean_incorrect_distance": 18.28003948478767,
+      "detected_accuracy": 0.9310344827586207,
+      "fallback_accuracy": 0.5833333333333334,
+      "cumulative_variance_ratio": 0.9300790082163694,
+      "reconstruction_mse": 0.010055673564565517
+    },
+    {
+      "n_components": 150,
+      "metric": "euclidean",
+      "accuracy": 0.8714285714285714,
+      "n_correct": 61,
+      "n_total": 70,
+      "mean_correct_distance": 10.905305904374655,
+      "mean_incorrect_distance": 19.085862289254397,
+      "detected_accuracy": 0.9310344827586207,
+      "fallback_accuracy": 0.5833333333333334,
+      "cumulative_variance_ratio": 0.9709905502172441,
+      "reconstruction_mse": 0.008802294986150906
+    },
+    {
+      "n_components": 200,
+      "metric": "euclidean",
+      "accuracy": 0.8571428571428571,
+      "n_correct": 60,
+      "n_total": 70,
+      "mean_correct_distance": 11.378074656052766,
+      "mean_incorrect_distance": 19.199364694016563,
+      "detected_accuracy": 0.9137931034482759,
+      "fallback_accuracy": 0.5833333333333334,
+      "cumulative_variance_ratio": 0.9915326549818247,
+      "reconstruction_mse": 0.00804659178834888
+    }
+  ],
+  "metric_comparison_val": {
+    "euclidean": {
+      "n_components": 20,
+      "metric": "euclidean",
+      "accuracy": 0.8571428571428571,
+      "n_correct": 30,
+      "n_total": 35,
+      "mean_correct_distance": 5.821553022252031,
+      "mean_incorrect_distance": 10.736422513317693,
+      "detected_accuracy": 0.8787878787878788,
+      "fallback_accuracy": 0.5
+    },
+    "cosine": {
+      "n_components": 20,
+      "metric": "cosine",
+      "accuracy": 0.8285714285714286,
+      "n_correct": 29,
+      "n_total": 35,
+      "mean_correct_distance": 0.07018833072688879,
+      "mean_incorrect_distance": 0.17203043165988885,
+      "detected_accuracy": 0.8484848484848485,
+      "fallback_accuracy": 0.5
+    },
+    "mahalanobis": {
+      "n_components": 20,
+      "metric": "mahalanobis",
+      "accuracy": 0.8571428571428571,
+      "n_correct": 30,
+      "n_total": 35,
+      "mean_correct_distance": 1.6648125302053927,
+      "mean_incorrect_distance": 3.1126382226632954,
+      "detected_accuracy": 0.8787878787878788,
+      "fallback_accuracy": 0.5
+    }
+  },
+  "metric_comparison_test": {
+    "euclidean": {
+      "n_components": 20,
+      "metric": "euclidean",
+      "accuracy": 0.8714285714285714,
+      "n_correct": 61,
+      "n_total": 70,
+      "mean_correct_distance": 6.519614401417942,
+      "mean_incorrect_distance": 11.68078306470998,
+      "detected_accuracy": 0.9137931034482759,
+      "fallback_accuracy": 0.6666666666666666
+    },
+    "cosine": {
+      "n_components": 20,
+      "metric": "cosine",
+      "accuracy": 0.8714285714285714,
+      "n_correct": 61,
+      "n_total": 70,
+      "mean_correct_distance": 0.08626016444331472,
+      "mean_incorrect_distance": 0.17677581537054726,
+      "detected_accuracy": 0.896551724137931,
+      "fallback_accuracy": 0.75
+    },
+    "mahalanobis": {
+      "n_components": 20,
+      "metric": "mahalanobis",
+      "accuracy": 0.8714285714285714,
+      "n_correct": 61,
+      "n_total": 70,
+      "mean_correct_distance": 1.8176999104672373,
+      "mean_incorrect_distance": 3.3319504222083256,
+      "detected_accuracy": 0.9310344827586207,
+      "fallback_accuracy": 0.5833333333333334
+    }
+  },
+  "open_set_val": {
+    "n_components": 20,
+    "metric": "euclidean",
+    "auc": 0.9028571428571429,
+    "eer": 0.22428571428571425,
+    "eer_threshold": 8.330562620506425,
+    "youden_threshold": 9.686909513230843,
+    "tar_at_youden": 0.9714285714285714,
+    "far_at_youden": 0.26,
+    "dir_at_youden": 0.8571428571428571,
+    "known_distance_mean": 6.523677235261412,
+    "known_distance_std": 2.971092570608697,
+    "impostor_distance_mean": 11.64882430023074,
+    "impostor_distance_std": 3.4555272820299305
+  },
+  "open_set_test": {
+    "n_components": 20,
+    "metric": "euclidean",
+    "auc": 0.8364285714285714,
+    "eer": 0.24142857142857144,
+    "eer_threshold": 8.536468191525636,
+    "youden_threshold": 9.790184440965062,
+    "tar_at_youden": 0.8571428571428571,
+    "far_at_youden": 0.26,
+    "dir_at_youden": 0.8,
+    "known_distance_mean": 7.1831932295554894,
+    "known_distance_std": 3.468249045738236,
+    "impostor_distance_mean": 11.64882430023074,
+    "impostor_distance_std": 3.4555272820299305
+  },
+  "end_to_end_raw_detector": {
+    "available_raw_test_images": 70,
+    "detected_images": 60,
+    "detection_rate": 0.8571428571428571,
+    "correct_on_detected": 53,
+    "accuracy_on_detected": 0.8833333333333333,
+    "end_to_end_accuracy": 0.7571428571428571,
+    "sample_predictions": [
+      {
+        "file": "7.pgm",
+        "true_id": 1,
+        "predicted_id": 1,
+        "distance": 11.343,
+        "similarity": 0.081,
+        "correct": true
+      },
+      {
+        "file": "3.pgm",
+        "true_id": 2,
+        "predicted_id": 2,
+        "distance": 5.9275,
+        "similarity": 0.1444,
+        "correct": true
+      },
+      {
+        "file": "7.pgm",
+        "true_id": 2,
+        "predicted_id": 2,
+        "distance": 8.0035,
+        "similarity": 0.1111,
+        "correct": true
+      },
+      {
+        "file": "2.pgm",
+        "true_id": 3,
+        "predicted_id": 3,
+        "distance": 4.7396,
+        "similarity": 0.1742,
+        "correct": true
+      },
+      {
+        "file": "6.pgm",
+        "true_id": 4,
+        "predicted_id": 13,
+        "distance": 7.201,
+        "similarity": 0.1219,
+        "correct": false
+      },
+      {
+        "file": "10.pgm",
+        "true_id": 4,
+        "predicted_id": 28,
+        "distance": 8.9449,
+        "similarity": 0.1006,
+        "correct": false
+      },
+      {
+        "file": "3.pgm",
+        "true_id": 6,
+        "predicted_id": 6,
+        "distance": 8.3833,
+        "similarity": 0.1066,
+        "correct": true
+      },
+      {
+        "file": "10.pgm",
+        "true_id": 6,
+        "predicted_id": 6,
+        "distance": 5.4674,
+        "similarity": 0.1546,
+        "correct": true
+      },
+      {
+        "file": "5.pgm",
+        "true_id": 7,
+        "predicted_id": 7,
+        "distance": 5.6127,
+        "similarity": 0.1512,
+        "correct": true
+      },
+      {
+        "file": "7.pgm",
+        "true_id": 7,
+        "predicted_id": 7,
+        "distance": 5.0613,
+        "similarity": 0.165,
+        "correct": true
+      }
+    ]
+  }
+}

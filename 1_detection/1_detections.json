@@ -1,0 +1,42 @@
+{
+  "image": "1.pgm",
+  "image_size": [
+    92,
+    112
+  ],
+  "time_ms": 5.59,
+  "settings": {
+    "cascade": "alt2",
+    "scale_factor": 1.1,
+    "min_neighbors": 5,
+    "min_size": 60,
+    "max_size": 0,
+    "preprocess": "grayscale",
+    "clahe_clip": 2.0,
+    "clahe_tile": 8,
+    "profile": false,
+    "rotation_max": 0,
+    "merge_iou": 0.3,
+    "crop_margin": 0.0
+  },
+  "faces": [
+    {
+      "x": 7,
+      "y": 25,
+      "w": 78,
+      "h": 78,
+      "score": 57.537,
+      "view": "frontal",
+      "angle": 0,
+      "recognition": {
+        "identity": 12,
+        "distance": 2.9976723011483957,
+        "similarity": 0.250145565886612,
+        "is_known": true,
+        "matched_train_index": 70,
+        "matched_train_label": 12,
+        "reconstruction_error": null
+      }
+    }
+  ]
+}
